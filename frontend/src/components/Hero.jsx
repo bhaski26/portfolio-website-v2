@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { personal, stats } from "../mock/mock";
 import { useTime } from "../hooks/useReveal";
+import HeroBackground from "./HeroBackground";
 
 const LETTERS = personal.firstName.split("");
 const LETTERS2 = personal.lastName.split("");
@@ -15,10 +16,9 @@ export default function Hero() {
   const time = useTime(personal.timezone);
 
   return (
-    <section ref={ref} id="top" className="relative isolate overflow-hidden pt-36 md:pt-44">
-      {/* grain + grid backdrop */}
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:80px_80px]" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(201,243,29,0.08),transparent_60%)]" />
+    <section ref={ref} id="top" className="relative isolate min-h-screen overflow-hidden pt-36 md:pt-44">
+      {/* Animated background */}
+      <HeroBackground />
 
       <motion.div style={{ y, opacity }} className="mx-auto max-w-[1600px] px-6 md:px-10">
         {/* Top meta line */}
