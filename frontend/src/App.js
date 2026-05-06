@@ -36,11 +36,11 @@ function App() {
 
       <main>
         <Hero />
-        <Marquee items={["Product Design", "Design Engineering", "Motion", "WebGL", "Brand Systems", "Frontend Architecture"]} />
+        <Marquee items={["Machine Learning", "Computer Vision", "Backend Engineering", "Data Science", "Generative AI", "Database Design"]} />
         <About />
         <Skills />
         <Projects />
-        <Marquee items={["Currently — Berlin", "Available Q3 2025", "Open for collaborations", "Speaking & Workshops"]} speed={45} />
+        <Marquee items={["Currently — Bengaluru", "Open to Internships 2026", "Always learning", "Let's build something"]} speed={45} />
         <Experience />
         <Testimonials />
         <Contact />

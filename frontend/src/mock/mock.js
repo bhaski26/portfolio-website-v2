@@ -1,129 +1,155 @@
-// Mock data for portfolio - replace with real data when integrating backend
+// Real data from Bhaskar's resume
 
 export const personal = {
-  name: "Kai Mercer",
-  firstName: "Kai",
-  lastName: "Mercer",
-  role: "Software Engineer & Designer",
-  shortRole: "Designer / Developer",
-  location: "Berlin, Germany",
-  timezone: "Europe/Berlin",
-  email: "hello@kaimercer.dev",
-  bio: "I craft digital experiences at the intersection of engineering and design — building products that feel as good as they look. Currently freelancing for design-led startups.",
-  longBio: "For the last seven years I've been shipping software with a designer's obsession for detail and an engineer's love for systems. I've worked with venture-backed startups, indie founders and creative studios across Europe and the US — turning ambiguous ideas into production-ready interfaces. When I'm not in front of a screen you'll find me in a darkroom, on a bike, or hunting for the perfect espresso.",
-  status: "Available for select projects — Q3 2025",
+  name: "Bhaskar A Gowda",
+  firstName: "Bhaskar",
+  lastName: "Gowda",
+  role: "Computer Science Engineering Student",
+  shortRole: "CSE Student / Developer",
+  location: "Bengaluru, India",
+  timezone: "Asia/Kolkata",
+  email: "bhaskargowda726@gmail.com",
+  phone: "+91 78927 71873",
+  bio: "B.Tech Computer Science student at Dayananda Sagar University, building things at the intersection of software, machine learning and computer vision.",
+  longBio: "I'm an undergrad CSE student passionate about turning code into useful, real-world systems — from healthcare databases to real-time computer vision and financial ML models. I love shipping projects, learning relentlessly, and collaborating with people who care about craft. Outside of code I follow sports, fitness and campus culture, and I speak five languages.",
+  status: "Open to internships & collaborations \u2014 2026",
   socials: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/bhaskar-a-gowda" },
     { label: "GitHub", url: "https://github.com" },
-    { label: "LinkedIn", url: "https://linkedin.com" },
-    { label: "Read.cv", url: "https://read.cv" },
-    { label: "X / Twitter", url: "https://x.com" },
+    { label: "Email", url: "mailto:bhaskargowda726@gmail.com" },
+    { label: "Phone", url: "tel:+917892771873" },
   ],
 };
 
 export const skills = [
-  { group: "Engineering", items: ["TypeScript", "React", "Next.js", "Node.js", "Python", "FastAPI", "PostgreSQL", "GraphQL"] },
-  { group: "Design", items: ["Figma", "Framer", "Webflow", "After Effects", "Blender", "Rive"] },
-  { group: "Motion & 3D", items: ["Framer Motion", "GSAP", "Three.js", "WebGL", "Lottie"] },
-  { group: "Tooling", items: ["Vercel", "Docker", "Linear", "Notion", "Storybook", "Playwright"] },
+  { group: "Languages", items: ["Python", "Java", "C"] },
+  { group: "Frameworks", items: ["Django", "TensorFlow", "OpenCV"] },
+  { group: "Databases", items: ["MySQL", "MongoDB"] },
+  { group: "Tools", items: ["GitHub", "VS Code", "IntelliJ", "MATLAB", "Power BI"] },
 ];
 
 export const projects = [
   {
     id: "01",
-    title: "Helix Analytics",
-    client: "Helix Labs",
+    title: "Predictive Stock Modelling",
+    client: "Academic Project",
     year: "2025",
-    role: "Lead Design Engineer",
-    summary: "A real-time analytics platform built for product teams who care about typography.",
-    tags: ["SaaS", "Dashboard", "Design System"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmR8ZW58MHx8fGJsYWNrfDE3NzgwNjM2NzZ8MA&ixlib=rb-4.1.0&q=85",
+    role: "ML / NLP Engineer",
+    summary:
+      "A hybrid model combining NLP, Deep Learning and FinBERT to forecast stock prices of top Indian banks with sentiment-aware accuracy.",
+    tags: ["NLP", "Deep Learning", "FinBERT"],
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmR8ZW58MHx8fGJsYWNrfDE3NzgwNjM2NzZ8MA&ixlib=rb-4.1.0&q=85",
     href: "#",
   },
   {
     id: "02",
-    title: "Nocturne OS",
-    client: "Independent",
-    year: "2024",
-    role: "Designer & Engineer",
-    summary: "A keyboard-first interface system for creative professionals working after dark.",
-    tags: ["Product", "OS", "Interaction"],
-    image: "https://images.unsplash.com/photo-1720962158789-9389a4f399da?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxkYXJrJTIwVUl8ZW58MHx8fGJsYWNrfDE3NzgwNjM2NzZ8MA&ixlib=rb-4.1.0&q=85",
+    title: "Real-time Object Detection",
+    client: "Computer Vision Lab",
+    year: "2025",
+    role: "Computer Vision",
+    summary:
+      "A real-time object detection system using OpenCV and YOLO for fast, accurate identification and tracking of multiple objects.",
+    tags: ["OpenCV", "YOLO", "Python"],
+    image:
+      "https://images.unsplash.com/photo-1642239817395-6cfe3bada398?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHwzRCUyMHdlYnxlbnwwfHx8YmxhY2t8MTc3ODA2MzY4OHww&ixlib=rb-4.1.0&q=85",
     href: "#",
   },
   {
     id: "03",
-    title: "Resonance",
-    client: "Studio Drift",
+    title: "Fall Detection System",
+    client: "Independent",
     year: "2024",
-    role: "Creative Developer",
-    summary: "Generative audio-reactive site built with WebGL shaders and the Web Audio API.",
-    tags: ["WebGL", "Generative", "Audio"],
-    image: "https://images.unsplash.com/photo-1720962158858-5fb16991d2b8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxkYXJrJTIwVUl8ZW58MHx8fGJsYWNrfDE3NzgwNjM2NzZ8MA&ixlib=rb-4.1.0&q=85",
+    role: "ML / Healthcare",
+    summary:
+      "A real-time fall detection system for the elderly and differently abled, built with computer vision and MediaPipe to support safer independent living.",
+    tags: ["MediaPipe", "CV", "Healthcare"],
+    image:
+      "https://images.unsplash.com/photo-1614020661596-366a1afbb319?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHw0fHxtb2JpbGUlMjBhcHB8ZW58MHx8fGJsYWNrfDE3NzgwNjM2ODh8MA&ixlib=rb-4.1.0&q=85",
     href: "#",
   },
   {
     id: "04",
-    title: "After Hours",
-    client: "Field Magazine",
-    year: "2023",
-    role: "Art Direction & Build",
-    summary: "An editorial microsite chronicling the architecture of nightlife in seven cities.",
-    tags: ["Editorial", "Storytelling"],
-    image: "https://images.unsplash.com/photo-1649061658110-b239d2cd1a51?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRpZ2l0YWx8ZW58MHx8fGJsYWNrfDE3NzgwNjM2NzZ8MA&ixlib=rb-4.1.0&q=85",
-    href: "#",
-  },
-  {
-    id: "05",
-    title: "Loop Wallet",
-    client: "Loop Inc.",
-    year: "2023",
-    role: "Product Designer",
-    summary: "A privacy-first mobile wallet with a focus on intentional spending and tactile motion.",
-    tags: ["Mobile", "Fintech", "Motion"],
-    image: "https://images.unsplash.com/photo-1614020661596-366a1afbb319?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHw0fHxtb2JpbGUlMjBhcHB8ZW58MHx8fGJsYWNrfDE3NzgwNjM2ODh8MA&ixlib=rb-4.1.0&q=85",
-    href: "#",
-  },
-  {
-    id: "06",
-    title: "Atlas 3D",
-    client: "Atlas Studio",
-    year: "2022",
-    role: "Creative Engineer",
-    summary: "An interactive 3D portfolio engine that lets studios sculpt their narrative in space.",
-    tags: ["Three.js", "R3F", "Tooling"],
-    image: "https://images.unsplash.com/photo-1642239817395-6cfe3bada398?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHwzRCUyMHdlYnxlbnwwfHx8YmxhY2t8MTc3ODA2MzY4OHww&ixlib=rb-4.1.0&q=85",
+    title: "Hospital Management System",
+    client: "DBMS Coursework",
+    year: "2024",
+    role: "Database Engineer",
+    summary:
+      "A MySQL-backed system to manage patients, appointments, staff and billing \u2014 built with normalized schema design and stored procedures for streamlined hospital operations.",
+    tags: ["MySQL", "DBMS", "Backend"],
+    image:
+      "https://images.unsplash.com/photo-1720962158789-9389a4f399da?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxkYXJrJTIwVUl8ZW58MHx8fGJsYWNrfDE3NzgwNjM2NzZ8MA&ixlib=rb-4.1.0&q=85",
     href: "#",
   },
 ];
 
-export const experience = [
-  { year: "2024 — Now", role: "Independent Design Engineer", company: "Freelance", note: "Partnering with seed-to-Series-B teams on product, brand and motion." },
-  { year: "2022 — 2024", role: "Senior Product Engineer", company: "Helix Labs", note: "Led the design system, motion language and core dashboard surface." },
-  { year: "2020 — 2022", role: "Design Engineer", company: "North Studio", note: "Shipped award-winning sites for Nike, Bose and Vitra." },
-  { year: "2018 — 2020", role: "Frontend Developer", company: "Field & Co.", note: "Editorial publishing, custom CMS work and obsessive typography." },
+export const education = [
+  {
+    year: "2023 \u2014 2027",
+    role: "B.Tech in Computer Science & Engineering",
+    company: "Dayananda Sagar University",
+    location: "Bengaluru South, Karnataka",
+    score: "CGPA 8.03 / 10",
+    note: "Coursework across DBMS, ML, computer vision, data structures and software engineering. Currently in 3rd year.",
+  },
+  {
+    year: "2021 \u2014 2023",
+    role: "Pre-University Course (PCM + CS)",
+    company: "Navkis Residential PU College",
+    location: "Bengaluru, Karnataka",
+    score: "98.5%",
+    note: "Top of cohort. Strong foundation in mathematics, physics and computer science fundamentals.",
+  },
+  {
+    year: "2021",
+    role: "Secondary School Leaving Certificate",
+    company: "Karnataka School Examination Board",
+    location: "Bengaluru, Karnataka",
+    score: "98.4%",
+    note: "Distinction across all subjects with consistent academic excellence.",
+  },
 ];
 
-export const testimonials = [
+export const certifications = [
   {
-    quote: "Kai is the rare engineer who can hold a Figma file and a webpack config with equal grace. The bar lifts whenever he ships.",
-    name: "Marta Lindqvist",
-    title: "Head of Design, Helix Labs",
+    title: "Introduction to Generative AI",
+    issuer: "Google Cloud",
+    year: "2025",
+    url: "https://coursera.org/verify/HA81Q40V6M12",
   },
   {
-    quote: "He treats motion like a writer treats punctuation — quietly, precisely, and only when it earns its place.",
-    name: "Jonah Park",
-    title: "Founder, Studio Drift",
+    title: "Start Writing Prompts like a Pro",
+    issuer: "Google",
+    year: "2025",
+    url: "https://coursera.org/verify/LXZ4VWY7TC87",
   },
   {
-    quote: "Working with Kai felt like adding three senior people to the team. Twice the speed, half the meetings.",
-    name: "Sara Okafor",
-    title: "CTO, Loop Inc.",
+    title: "Power BI for Business Professionals",
+    issuer: "Infosys Springboard",
+    year: "2024",
+    url: "https://verify.onwingspan.com",
   },
+  {
+    title: "Machine Learning Techniques in MATLAB",
+    issuer: "MATLAB Academy",
+    year: "2024",
+    url: "https://matlabacademy.mathworks.com/progress/share/learningpath/certificate.html?id=6a9d49a9-7209-4744-a0cf-423e8f9deb68",
+  },
+];
+
+export const achievements = [
+  "Secured 98.5% in PUC and 98.4% in SSLC \u2014 among top performers in cohort.",
+  "Maintained 8.03 CGPA across B.Tech CSE coursework at Dayananda Sagar University.",
+  "Built and deployed a real-time YOLO + OpenCV object detection pipeline.",
+  "Designed a normalized MySQL schema for end-to-end hospital operations.",
+  "Certified across Generative AI, Power BI and ML in MATLAB.",
 ];
 
 export const stats = [
-  { value: "7+", label: "Years shipping" },
-  { value: "40+", label: "Projects delivered" },
-  { value: "12", label: "Countries collaborated from" },
-  { value: "03", label: "Awwwards SOTD" },
+  { value: "8.03", label: "B.Tech CGPA" },
+  { value: "04", label: "Projects shipped" },
+  { value: "05", label: "Languages spoken" },
+  { value: "04", label: "Certifications" },
 ];
+
+export const languages = ["Kannada", "English", "Hindi", "Telugu", "Tamil"];

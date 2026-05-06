@@ -53,7 +53,7 @@ export default function Contact() {
               in mind?
             </motion.h2>
             <p className="mt-8 max-w-md text-white/60">
-              I take on a small number of engagements each quarter. If you've got something interesting, I'd love to hear about it.
+              I'm open to internships, research collaborations and side-project ideas. Drop a note — I usually reply within 48 hours.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">

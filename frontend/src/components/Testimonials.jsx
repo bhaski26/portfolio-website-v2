@@ -1,41 +1,86 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { testimonials } from "../mock/mock";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import { certifications, achievements } from "../mock/mock";
 import { useReveal } from "../hooks/useReveal";
 import { SectionLabel } from "./About";
-import { Quote } from "lucide-react";
 
 export default function Testimonials() {
   const [ref, visible] = useReveal();
   return (
     <section ref={ref} className="relative border-t border-white/10 py-28 md:py-40">
       <div className="mx-auto max-w-[1600px] px-6 md:px-10">
-        <SectionLabel index="05" title="Kind Words" />
+        <SectionLabel index="05" title="Certifications & Wins" />
 
-        <h2 className="mt-10 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight md:text-6xl">
-          What collaborators
-          <span style={{ fontFamily: "'Instrument Serif', serif" }} className="italic text-white/80"> say.</span>
-        </h2>
+        <div className="mt-10 grid gap-10 md:grid-cols-12">
+          <h2 className="md:col-span-7 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight md:text-6xl">
+            Always
+            <span style={{ fontFamily: "'Instrument Serif', serif" }} className="italic text-white/80"> learning.</span>
+          </h2>
+          <p className="md:col-span-4 md:col-start-9 self-end text-white/60">
+            A snapshot of recent credentials, course-work and academic milestones.
+          </p>
+        </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <motion.figure
-              key={t.name}
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {certifications.map((c, i) => (
+            <motion.a
+              key={c.title}
+              href={c.url}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="hover"
               initial={{ opacity: 0, y: 30 }}
               animate={visible ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.1, duration: 0.8 }}
-              className="group relative flex h-full flex-col justify-between rounded-xl border border-white/10 bg-white/[0.02] p-8 transition-colors hover:border-white/25 hover:bg-white/[0.04]"
+              transition={{ delay: i * 0.08, duration: 0.7 }}
+              className="group relative flex h-full flex-col justify-between rounded-xl border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-[var(--accent)]/60 hover:bg-white/[0.04]"
             >
-              <Quote className="h-6 w-6 text-[var(--accent)]" />
-              <blockquote className="mt-6 font-display text-xl leading-snug tracking-tight text-white/90 md:text-2xl">
-                “{t.quote}”
-              </blockquote>
-              <figcaption className="mt-8 border-t border-white/10 pt-5">
-                <div className="font-medium text-white">{t.name}</div>
-                <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">{t.title}</div>
-              </figcaption>
-            </motion.figure>
+              <div className="flex items-start justify-between">
+                <BadgeCheck className="h-5 w-5 text-[var(--accent)]" />
+                <ArrowUpRight className="h-4 w-4 text-white/40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+              </div>
+              <div className="mt-10">
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/50">
+                  {c.issuer} · {c.year}
+                </div>
+                <h3 className="mt-3 font-display text-xl leading-snug tracking-tight">
+                  {c.title}
+                </h3>
+              </div>
+              <div className="mt-6 border-t border-white/10 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+                Verify credential →
+              </div>
+            </motion.a>
           ))}
+        </div>
+
+        {/* Achievements list */}
+        <div className="mt-20 grid gap-10 border-t border-white/10 pt-16 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50">
+              Highlights
+            </div>
+            <h3 className="mt-4 font-display text-3xl leading-tight tracking-tight md:text-4xl">
+              Wins worth
+              <span style={{ fontFamily: "'Instrument Serif', serif" }} className="italic text-white/80"> noting.</span>
+            </h3>
+          </div>
+          <ul className="md:col-span-7 md:col-start-6 divide-y divide-white/10 border-y border-white/10">
+            {achievements.map((a, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: 20 }}
+                animate={visible ? { opacity: 1, x: 0 } : {}}
+                transition={{ delay: 0.4 + i * 0.07, duration: 0.6 }}
+                className="flex items-start gap-5 py-5"
+              >
+                <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--accent)]">
+                  0{i + 1}
+                </span>
+                <span className="text-white/80">{a}</span>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
