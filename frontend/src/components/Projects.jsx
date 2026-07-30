@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "../mock/mock";
 import { SectionLabel } from "./About";
-
 export default function Projects() {
   return (
     <section id="work" className="relative border-t border-white/10 py-28 md:py-40">
@@ -61,6 +60,15 @@ function ProjectRow({ project, index }) {
             className="h-full w-full object-cover transition-[filter] duration-700 group-hover:[filter:grayscale(0%)] [filter:grayscale(60%)_brightness(0.85)]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+          {/* Scroll-in mask wipe */}
+          <motion.div
+            initial={{ scaleY: 1 }}
+            whileInView={{ scaleY: 0 }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+            style={{ originY: 1 }}
+            className="pointer-events-none absolute inset-0 bg-black"
+          />
           <div className="absolute left-5 top-5 flex flex-wrap gap-1.5">
             {project.tags.map((t) => (
               <span key={t} className="rounded-full border border-white/30 bg-black/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur">

@@ -13,6 +13,7 @@ import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Marquee from "./components/Marquee";
+import PageLoader from "./components/PageLoader";
 
 function App() {
   useEffect(() => {
@@ -31,6 +32,7 @@ function App() {
 
   return (
     <div className="App relative min-h-screen bg-black text-white">
+      <PageLoader />
       <CustomCursor />
       <Navbar />
 

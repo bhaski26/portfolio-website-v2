@@ -4,6 +4,7 @@ import { ArrowDown } from "lucide-react";
 import { personal, stats } from "../mock/mock";
 import { useTime } from "../hooks/useReveal";
 import HeroBackground from "./HeroBackground";
+import { Counter } from "./AnimatedText";
 
 const LETTERS = personal.firstName.split("");
 const LETTERS2 = personal.lastName.split("");
@@ -115,7 +116,9 @@ export default function Hero() {
         >
           {stats.map((s) => (
             <div key={s.label}>
-              <div className="font-display text-4xl tracking-tight md:text-5xl">{s.value}</div>
+              <div className="font-display text-4xl tracking-tight md:text-5xl">
+                <Counter value={s.value} />
+              </div>
               <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">{s.label}</div>
             </div>
           ))}
