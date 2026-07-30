@@ -5,7 +5,6 @@ import { personal } from "../mock/mock";
 const links = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 

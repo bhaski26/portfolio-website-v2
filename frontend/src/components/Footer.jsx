@@ -18,9 +18,9 @@ export default function Footer() {
             </p>
           </div>
 
-          <h2 className="mt-8 select-none whitespace-nowrap font-display text-[clamp(5rem,22vw,22rem)] font-medium leading-[0.85] tracking-[-0.05em]">
-            <span>{personal.firstName.toLowerCase()}</span>
-            <span style={{ fontFamily: "'Instrument Serif', serif" }} className="italic text-white/40">{personal.lastName.toLowerCase()}.</span>
+          <h2 className="mt-8 select-none font-display text-[clamp(3.5rem,20vw,17rem)] font-medium leading-[0.82] tracking-[-0.05em]">
+            <span className="block">{personal.firstName.toLowerCase()}</span>
+            <span style={{ fontFamily: "'Instrument Serif', serif" }} className="block italic text-white/40">{personal.lastName.toLowerCase()}.</span>
           </h2>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.22em] text-white/40">

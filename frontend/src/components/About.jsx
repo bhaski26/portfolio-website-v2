@@ -42,7 +42,7 @@ export default function About() {
               transition={{ delay: 0.7, duration: 0.8 }}
               className="flex flex-wrap gap-2 pt-2"
             >
-              {["Bengaluru", "CSE Undergrad", "300+ LeetCode", "Available"].map((t) => (
+              {["Bengaluru", "AI & ML", "Full-Stack", "Available"].map((t) => (
                 <span
                   key={t}
                   className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70"

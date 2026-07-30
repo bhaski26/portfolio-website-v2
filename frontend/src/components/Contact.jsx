@@ -75,20 +75,22 @@ export default function Contact() {
             </div>
 
             <ul className="mt-12 grid grid-cols-2 gap-2 md:max-w-md">
-              {personal.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-cursor="hover"
-                    className="group flex items-center justify-between rounded-lg border border-white/10 px-4 py-3 font-mono text-xs uppercase tracking-[0.18em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
-                  >
-                    {s.label}
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
-                  </a>
-                </li>
-              ))}
+              {personal.socials.map((s) => {
+                const isInternal = s.url.startsWith("mailto:") || s.url.startsWith("tel:");
+                return (
+                  <li key={s.label}>
+                    <a
+                      href={s.url}
+                      {...(isInternal ? {} : { target: "_blank", rel: "noreferrer" })}
+                      data-cursor="hover"
+                      className="group flex items-center justify-between rounded-lg border border-white/10 px-4 py-3 font-mono text-xs uppercase tracking-[0.18em] text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                    >
+                      {s.label}
+                      <ArrowUpRight className="h-3.5 w-3.5 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
