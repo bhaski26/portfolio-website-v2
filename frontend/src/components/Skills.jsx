@@ -9,11 +9,11 @@ export default function Skills() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="skills" className="relative border-t border-white/10 py-24 md:py-40">
-      <div ref={ref} className="mx-auto max-w-[1600px] px-5 md:px-10">
+    <section id="skills" className="relative border-t border-white/10 py-28 md:py-40">
+      <div ref={ref} className="mx-auto max-w-[1600px] px-6 md:px-10">
         <SectionLabel index="02" title="Toolkit" />
 
-        <div className="mt-14 grid gap-x-10 gap-y-14 md:mt-16 md:grid-cols-12">
+        <div className="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-12">
           <div className="md:col-span-4">
             <h2 className="font-display text-4xl leading-tight tracking-tight md:text-6xl">
               An engineering
@@ -25,7 +25,7 @@ export default function Skills() {
                 toolkit.
               </span>
             </h2>
-            <p className="mt-6 max-w-sm text-white/65">
+            <p className="mt-6 max-w-sm text-white/60">
               Technologies and methods demonstrated directly across shipped simulation, machine learning, explainability, and full-stack software systems.
             </p>
           </div>
@@ -37,10 +37,10 @@ export default function Skills() {
                   key={s.group}
                   initial={prefersReduced ? false : { opacity: 0, y: 20 }}
                   animate={visible || prefersReduced ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: i * 0.06, duration: 0.65 }}
+                  transition={{ delay: i * 0.08, duration: 0.7 }}
                   className="group grid grid-cols-1 items-baseline gap-3 py-6 sm:grid-cols-12 sm:gap-4"
                 >
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/55 sm:col-span-4">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 sm:col-span-4">
                     0{i + 1} — {s.group}
                   </div>
                   <div className="flex flex-wrap gap-x-4 gap-y-2 font-display text-lg tracking-tight sm:col-span-8 md:text-2xl">

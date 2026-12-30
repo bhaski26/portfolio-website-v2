@@ -112,8 +112,8 @@ export default function Contact({ onOpenMailto }) {
   };
 
   return (
-    <section ref={ref} id="contact" className="relative border-t border-white/10 py-24 md:py-40">
-      <div className="mx-auto max-w-[1600px] px-5 md:px-10">
+    <section ref={ref} id="contact" className="relative border-t border-white/10 py-28 md:py-40">
+      <div className="mx-auto max-w-[1600px] px-6 md:px-10">
         <SectionLabel index="06" title="Contact" />
 
         <div className="mt-12 grid gap-16 md:grid-cols-12 md:gap-12">
@@ -135,7 +135,7 @@ export default function Contact({ onOpenMailto }) {
               <br />
               meaningful.
             </motion.h2>
-            <p className="mt-8 max-w-md text-white/65">
+            <p className="mt-8 max-w-md text-white/60">
               Open to software engineering roles, AI/ML and simulation collaborations, and technical discussions. Write directly or prepare an email draft below.
             </p>
 

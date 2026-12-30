@@ -51,7 +51,7 @@ export function SplitText({
 
 /**
  * Counter — animates a number up when scrolled into view.
- * Supports integer, decimal, comma-grouped, and suffixed values (e.g. "08", "8,271", "300+").
+ * Supports integer, decimal, comma-grouped, and suffixed values (e.g. "06", "1,250", "300+").
  */
 export function Counter({ value, duration = 1400, className = "" }) {
   const ref = useRef(null);

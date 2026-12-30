@@ -80,23 +80,26 @@ describe("Hero component", () => {
 });
 
 describe("Projects component", () => {
-  test("renders all 8 projects, supports discipline filtering, and expands technical dossiers", () => {
+  test("renders all 6 curated projects, supports discipline filtering, and expands project details", () => {
     render(<Projects />);
 
-    expect(container.querySelectorAll("article")).toHaveLength(8);
+    expect(container.querySelectorAll("article")).toHaveLength(6);
     expect(container.textContent).toContain("F1-RSAI");
-    expect(container.textContent).toContain("8,271 passed");
     expect(container.textContent).toContain("TB-Sentry");
+    expect(container.textContent).not.toContain("8,271");
+    expect(container.textContent).not.toMatch(/Phase 11/i);
+    expect(container.textContent).not.toMatch(/ShopFloor/i);
+    expect(container.textContent).not.toMatch(/Real-Time Object Detection/i);
 
     // External links use rel="noopener noreferrer"
     const externalLinks = Array.from(container.querySelectorAll('a[target="_blank"]'));
-    expect(externalLinks.length).toBeGreaterThan(8);
+    expect(externalLinks.length).toBeGreaterThan(6);
     for (const a of externalLinks) {
       expect(a.getAttribute("rel")).toContain("noopener");
       expect(a.getAttribute("rel")).toContain("noreferrer");
     }
 
-    // Filter to Full-Stack Systems (3 projects: CodeGanak, HomieGo, GradFund)
+    // Filter to Full-Stack Systems (3 projects: CodeGanak, GradFund, HomieGo)
     const buttons = Array.from(container.querySelectorAll('[role="group"] button'));
     const fullStackBtn = buttons.find((b) => b.textContent.includes("Full-Stack"));
     act(() => {
@@ -109,15 +112,25 @@ describe("Projects component", () => {
     act(() => {
       allBtn.click();
     });
-    expect(container.querySelectorAll("article")).toHaveLength(8);
+    expect(container.querySelectorAll("article")).toHaveLength(6);
 
-    // Expand TB-Sentry technical dossier and verify clinical disclaimer is displayed
-    const tbArticle = container.querySelector("#project-tb-sentry");
-    const toggleBtn = tbArticle.querySelector('button[aria-expanded="false"]');
+    // Expand F1-RSAI details and verify research limitations / non-affiliation disclaimer
+    const f1Article = container.querySelector("#project-f1-rsai");
+    const f1Toggle = f1Article.querySelector('button[aria-expanded="false"]');
     act(() => {
-      toggleBtn.click();
+      f1Toggle.click();
     });
-    expect(toggleBtn.getAttribute("aria-expanded")).toBe("true");
+    expect(f1Toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(f1Article.textContent).toMatch(/Jolpica/i);
+    expect(f1Article.textContent).toMatch(/not affiliated/i);
+
+    // Expand TB-Sentry details and verify non-clinical disclaimer is displayed
+    const tbArticle = container.querySelector("#project-tb-sentry");
+    const tbToggle = tbArticle.querySelector('button[aria-expanded="false"]');
+    act(() => {
+      tbToggle.click();
+    });
+    expect(tbToggle.getAttribute("aria-expanded")).toBe("true");
     expect(tbArticle.textContent).toMatch(/not clinically validated/i);
   });
 });

@@ -28,7 +28,7 @@ export default function Hero() {
 
       <motion.div style={{ y, opacity }} className="mx-auto max-w-[1600px] px-5 md:px-10">
         {/* Top meta line */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.22em] text-white/60 md:mb-16">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.22em] text-white/50 md:mb-16">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
             <span>{personal.status}</span>
@@ -95,7 +95,7 @@ export default function Hero() {
             initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.75 }}
-            className="max-w-xl text-balance text-base leading-relaxed text-white/75 md:col-span-6 md:col-start-1 md:text-lg"
+            className="max-w-xl text-balance text-base text-white/70 md:col-span-6 md:col-start-1 md:text-lg"
           >
             {personal.bio}
           </motion.p>
@@ -138,7 +138,7 @@ export default function Hero() {
               <div className="font-display text-3xl tracking-tight sm:text-4xl md:text-5xl">
                 <Counter value={s.value} />
               </div>
-              <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
+              <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
                 {s.label}
               </div>
             </div>
