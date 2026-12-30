@@ -16,6 +16,16 @@
   color: #000;
 }
 
+/* Accessible keyboard focus ring matching the accent design token */
+.App a:focus-visible,
+.App button:focus-visible,
+.App input:focus-visible,
+.App textarea:focus-visible,
+.App [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -32,8 +42,8 @@
   background: #2a2a2a;
 }
 
-/* Hide default cursor on desktop, keep on mobile */
-@media (min-width: 768px) {
+/* Hide default cursor only on fine-pointer desktop when motion is enabled */
+@media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .App, .App a, .App button, .App [data-cursor] {
     cursor: none;
   }
@@ -62,6 +72,15 @@
 }
 .animate-breathe { animation: breathe 9s ease-in-out infinite; }
 .animate-breathe-slow { animation: breathe-slow 13s ease-in-out infinite; }
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-breathe,
+  .animate-breathe-slow {
+    animation: none !important;
+  }
+}
 
 /* Lenis smooth scroll fixes */
 html.lenis, html.lenis body {

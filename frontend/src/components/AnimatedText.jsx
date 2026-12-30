@@ -1,56 +1,86 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 /**
  * SplitText — reveals text word-by-word with a mask + rise animation.
- * `once` ensures it only plays the first time it enters the viewport.
+ * Preserves coherent screen-reader text via sr-only / aria-hidden and honours reduced motion.
  */
-export function SplitText({ text, className = "", delay = 0, stagger = 0.03, once = true, as: Tag = "p" }) {
+export function SplitText({
+  text,
+  className = "",
+  delay = 0,
+  stagger = 0.03,
+  once = true,
+  as: Tag = "p",
+}) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once, margin: "-15% 0px" });
-  const words = String(text).split(" ");
+  const inView = useInView(ref, { once, margin: "-10% 0px" });
+  const prefersReduced = useReducedMotion();
+  const content = String(text);
+
+  if (prefersReduced) {
+    return (
+      <Tag ref={ref} className={className}>
+        {content}
+      </Tag>
+    );
+  }
+
+  const words = content.split(" ");
   return (
-    <Tag ref={ref} className={className}>
-      {words.map((w, i) => (
-        <span key={i} className="inline-flex overflow-hidden align-bottom">
-          <motion.span
-            initial={{ y: "110%" }}
-            animate={inView ? { y: 0 } : { y: "110%" }}
-            transition={{ delay: delay + i * stagger, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block"
-          >
-            {w}
-          </motion.span>
-          {i < words.length - 1 && <span>&nbsp;</span>}
-        </span>
-      ))}
+    <Tag ref={ref} className={className} aria-label={content}>
+      <span className="sr-only">{content}</span>
+      <span aria-hidden="true">
+        {words.map((w, i) => (
+          <span key={i} className="inline-flex overflow-hidden align-bottom">
+            <motion.span
+              initial={{ y: "110%" }}
+              animate={inView ? { y: 0 } : { y: "110%" }}
+              transition={{ delay: delay + i * stagger, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-block"
+            >
+              {w}
+            </motion.span>
+            {i < words.length - 1 && <span>&nbsp;</span>}
+          </span>
+        ))}
+      </span>
     </Tag>
   );
 }
 
 /**
  * Counter — animates a number up when scrolled into view.
- * Supports numeric values and strings with suffix (e.g. "300+", "04", "8.03").
+ * Supports integer, decimal, comma-grouped, and suffixed values (e.g. "08", "8,271", "300+").
  */
-export function Counter({ value, duration = 1600, className = "" }) {
+export function Counter({ value, duration = 1400, className = "" }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const [display, setDisplay] = useState("0");
+  const inView = useInView(ref, { once: true, amount: 0.1 });
+  const prefersReduced = useReducedMotion();
+  const str = String(value);
+  const [display, setDisplay] = useState(prefersReduced ? str : "0");
 
   useEffect(() => {
+    if (prefersReduced) {
+      setDisplay(str);
+      return;
+    }
     if (!inView) return;
-    const str = String(value);
-    // parse leading number + suffix
-    const match = str.match(/^(\d+\.?\d*)(\D*)$/);
+
+    const match = str.match(/^([\d,]+\.?\d*)(.*)$/);
     if (!match) {
       setDisplay(str);
       return;
     }
-    const targetNum = parseFloat(match[1]);
+
+    const rawNumeric = match[1];
+    const hasCommas = rawNumeric.includes(",");
+    const normalized = rawNumeric.replace(/,/g, "");
+    const targetNum = parseFloat(normalized);
     const suffix = match[2] || "";
-    const isFloat = match[1].includes(".");
-    const decimals = isFloat ? match[1].split(".")[1].length : 0;
-    const padLen = !isFloat ? match[1].length : 0;
+    const isFloat = normalized.includes(".");
+    const decimals = isFloat ? normalized.split(".")[1].length : 0;
+    const padLen = !isFloat && !hasCommas ? normalized.length : 0;
 
     const start = performance.now();
     let raf;
@@ -59,18 +89,24 @@ export function Counter({ value, duration = 1600, className = "" }) {
       const eased = 1 - Math.pow(1 - p, 3);
       const cur = targetNum * eased;
       let out;
-      if (isFloat) out = cur.toFixed(decimals);
-      else out = String(Math.round(cur)).padStart(padLen, "0");
+      if (isFloat) {
+        out = cur.toFixed(decimals);
+      } else if (hasCommas) {
+        out = Math.round(cur).toLocaleString("en-US");
+      } else {
+        out = String(Math.round(cur)).padStart(padLen, "0");
+      }
       setDisplay(out + suffix);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value, duration]);
+  }, [inView, str, duration, prefersReduced]);
 
   return (
-    <span ref={ref} className={className}>
-      {display}
+    <span ref={ref} className={className} aria-label={str}>
+      <span aria-hidden="true">{display}</span>
+      <span className="sr-only">{str}</span>
     </span>
   );
 }
@@ -81,6 +117,16 @@ export function Counter({ value, duration = 1600, className = "" }) {
 export function MaskReveal({ children, className = "", delay = 0, direction = "up" }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div

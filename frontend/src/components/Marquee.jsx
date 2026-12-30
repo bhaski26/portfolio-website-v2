@@ -3,7 +3,7 @@ import React from "react";
 export default function Marquee({ items = [], speed = 35 }) {
   const row = [...items, ...items, ...items];
   return (
-    <div className="relative overflow-hidden border-y border-white/10 py-6">
+    <div aria-hidden="true" className="relative overflow-hidden border-y border-white/10 py-6">
       <div
         className="flex w-max animate-marquee items-center gap-12 whitespace-nowrap font-display text-3xl tracking-tight md:text-5xl"
         style={{ animationDuration: `${speed}s` }}

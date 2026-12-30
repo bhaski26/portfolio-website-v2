@@ -5,10 +5,26 @@ export default function CustomCursor() {
   const ringRef = useRef(null);
   const [variant, setVariant] = useState("default");
   const [label, setLabel] = useState("");
+  const [enabled, setEnabled] = useState(false);
   const pos = useRef({ x: -100, y: -100 });
   const ring = useRef({ x: -100, y: -100 });
 
   useEffect(() => {
+    const isFinePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!isFinePointer || prefersReduced) {
+      setEnabled(false);
+      return;
+    }
+    setEnabled(true);
+
     const onMove = (e) => {
       pos.current.x = e.clientX;
       pos.current.y = e.clientY;
@@ -25,8 +41,8 @@ export default function CustomCursor() {
       }
     };
 
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseover", onOver);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("mouseover", onOver, { passive: true });
 
     let raf;
     const loop = () => {
@@ -49,8 +65,10 @@ export default function CustomCursor() {
     };
   }, []);
 
+  if (!enabled) return null;
+
   return (
-    <>
+    <div aria-hidden="true">
       <div
         ref={dotRef}
         className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-1.5 w-1.5 rounded-full bg-[var(--accent)] mix-blend-difference md:block"
@@ -67,6 +85,6 @@ export default function CustomCursor() {
       >
         {label}
       </div>
-    </>
+    </div>
   );
 }
