@@ -1,31 +1,41 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { personal } from "../mock/mock";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { personal } from "../data/portfolioData";
 
 export default function PageLoader() {
-  const [count, setCount] = useState(0);
-  const [done, setDone] = useState(false);
+  const prefersReduced = useReducedMotion();
+  const [count, setCount] = useState(prefersReduced ? 100 : 0);
+  const [done, setDone] = useState(Boolean(prefersReduced));
 
   useEffect(() => {
+    if (prefersReduced) {
+      setDone(true);
+      document.documentElement.style.overflow = "";
+      return;
+    }
+
     let raf;
+    let finishTimer;
     const start = performance.now();
-    const duration = 1700;
+    const duration = 900;
     const tick = (t) => {
       const p = Math.min(1, (t - start) / duration);
-      // ease-out cubic
       const eased = 1 - Math.pow(1 - p, 3);
       setCount(Math.round(eased * 100));
-      if (p < 1) raf = requestAnimationFrame(tick);
-      else setTimeout(() => setDone(true), 350);
+      if (p < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        finishTimer = setTimeout(() => setDone(true), 150);
+      }
     };
     raf = requestAnimationFrame(tick);
-    // lock scroll while loading
     document.documentElement.style.overflow = "hidden";
     return () => {
       cancelAnimationFrame(raf);
+      if (finishTimer) clearTimeout(finishTimer);
       document.documentElement.style.overflow = "";
     };
-  }, []);
+  }, [prefersReduced]);
 
   useEffect(() => {
     if (done) document.documentElement.style.overflow = "";
@@ -35,6 +45,7 @@ export default function PageLoader() {
     <AnimatePresence>
       {!done && (
         <motion.div
+          aria-hidden="true"
           initial={{ opacity: 1 }}
           exit={{ opacity: 1 }}
           className="fixed inset-0 z-[9998] flex"
@@ -43,14 +54,14 @@ export default function PageLoader() {
           <motion.div
             initial={{ y: 0 }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
             className="absolute left-0 right-0 top-0 h-1/2 bg-black"
           />
           {/* Bottom half */}
           <motion.div
             initial={{ y: 0 }}
             exit={{ y: "100%" }}
-            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
             className="absolute left-0 right-0 bottom-0 h-1/2 bg-black"
           />
 
@@ -58,7 +69,7 @@ export default function PageLoader() {
           <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.3 }}
             className="relative z-10 flex w-full items-center justify-between px-6 md:px-10"
           >
             <div className="flex items-center gap-3">
@@ -78,7 +89,7 @@ export default function PageLoader() {
             </div>
           </motion.div>
 
-          {/* progress line */}
+          {/* Progress line */}
           <motion.div
             initial={{ scaleX: 0, originX: 0 }}
             animate={{ scaleX: count / 100 }}

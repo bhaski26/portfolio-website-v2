@@ -8,25 +8,38 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
+import Experience from "./components/Experience";
 import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Marquee from "./components/Marquee";
 import PageLoader from "./components/PageLoader";
+import { marqueeTop } from "./data/portfolioData";
 
 function App() {
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) return undefined;
+
     const lenis = new Lenis({
       duration: 1.15,
       smoothWheel: true,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
+    let rafId;
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
-    return () => lenis.destroy();
+    rafId = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
   }, []);
 
   return (
@@ -35,13 +48,13 @@ function App() {
       <CustomCursor />
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <Hero />
-        <Marquee items={["Machine Learning", "Computer Vision", "Backend Engineering", "Data Science", "Generative AI", "Database Design"]} />
+        <Marquee items={marqueeTop} />
         <About />
         <Skills />
         <Projects />
-        <Marquee items={["Currently — Bengaluru", "Open to Internships 2026", "Always learning", "Let's build something"]} speed={45} />
+        <Experience />
         <Testimonials />
         <Contact />
       </main>

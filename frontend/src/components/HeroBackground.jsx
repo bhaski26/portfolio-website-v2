@@ -6,6 +6,7 @@ import React, { useEffect, useRef } from "react";
  *  - Mouse-following gradient orb (lime accent)
  *  - Slow ambient orb that breathes
  *  - Animated grid + scanline
+ * Respects prefers-reduced-motion by rendering a single static frame.
  */
 export default function HeroBackground() {
   const canvasRef = useRef(null);
@@ -17,11 +18,30 @@ export default function HeroBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let raf;
     let particles = [];
     let w = 0;
     let h = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const alpha = 0.2 + p.z * 0.45;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * p.z, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(250, 250, 247, ${alpha})`;
+        ctx.fill();
+      }
+    };
 
     const resize = () => {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -33,19 +53,20 @@ export default function HeroBackground() {
       canvas.style.height = h + "px";
       ctx.scale(dpr, dpr);
 
-      // Re-init particles relative to area
-      const count = Math.min(140, Math.floor((w * h) / 14000));
+      const count = Math.min(120, Math.floor((w * h) / 15000));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        z: Math.random() * 0.8 + 0.2, // depth 0.2..1
+        z: Math.random() * 0.8 + 0.2,
         vx: (Math.random() - 0.5) * 0.15,
         vy: (Math.random() - 0.5) * 0.15,
         r: Math.random() * 1.2 + 0.3,
-        tw: Math.random() * Math.PI * 2, // twinkle phase
+        tw: Math.random() * Math.PI * 2,
       }));
+      if (reducedMotion) drawStatic();
     };
     resize();
+
     const onResize = () => {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -53,34 +74,40 @@ export default function HeroBackground() {
     };
     window.addEventListener("resize", onResize);
 
+    if (reducedMotion) {
+      if (orbRef.current) {
+        orbRef.current.style.transform = `translate3d(${w * 0.5 - 300}px, ${h * 0.4 - 300}px, 0)`;
+      }
+      return () => {
+        window.removeEventListener("resize", onResize);
+      };
+    }
+
     const onMove = (e) => {
       const rect = canvas.parentElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       target.current.x = (e.clientX - rect.left) / rect.width;
       target.current.y = (e.clientY - rect.top) / rect.height;
     };
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
 
     let t0 = performance.now();
     const loop = (t) => {
       const dt = Math.min(40, t - t0);
       t0 = t;
 
-      // ease the mouse target
       eased.current.x += (target.current.x - eased.current.x) * 0.04;
       eased.current.y += (target.current.y - eased.current.y) * 0.04;
 
-      // Move orb element
       if (orbRef.current) {
         orbRef.current.style.transform = `translate3d(${eased.current.x * w - 300}px, ${eased.current.y * h - 300}px, 0)`;
       }
 
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle parallax shift
       const px = (eased.current.x - 0.5) * 30;
       const py = (eased.current.y - 0.5) * 30;
 
-      // connect-near-particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx * (dt / 16);
@@ -91,7 +118,7 @@ export default function HeroBackground() {
         if (p.y < -10) p.y = h + 10;
         if (p.y > h + 10) p.y = -10;
 
-        const tw = (Math.sin(p.tw) + 1) / 2; // 0..1
+        const tw = (Math.sin(p.tw) + 1) / 2;
         const alpha = 0.15 + p.z * 0.55 * tw;
         const dx = p.x + px * p.z;
         const dy = p.y + py * p.z;
@@ -102,7 +129,6 @@ export default function HeroBackground() {
         ctx.fill();
       }
 
-      // sparse connecting lines for nearby points
       ctx.lineWidth = 0.5;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
@@ -134,7 +160,7 @@ export default function HeroBackground() {
   }, []);
 
   return (
-    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       {/* Animated grid */}
       <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:80px_80px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
 
