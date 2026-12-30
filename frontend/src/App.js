@@ -14,7 +14,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Marquee from "./components/Marquee";
 import PageLoader from "./components/PageLoader";
-import { marqueeTop, marqueeBottom } from "./data/portfolioData";
+import { marqueeTop } from "./data/portfolioData";
 
 function App() {
   useEffect(() => {
@@ -55,7 +55,6 @@ function App() {
         <Skills />
         <Projects />
         <Experience />
-        <Marquee items={marqueeBottom} speed={45} />
         <Testimonials />
         <Contact />
       </main>

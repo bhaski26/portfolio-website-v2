@@ -49,13 +49,6 @@ export const marqueeTop = [
   "Motorsport Analytics",
 ];
 
-export const marqueeBottom = [
-  "Bengaluru, India",
-  "F1-RSAI · Race Strategy Simulation",
-  "TB-Sentry · Explainable AI",
-  "Open to Research & Engineering",
-];
-
 export const stats = [
   { value: "06", label: "Featured projects" },
   { value: "04", label: "Certifications" },

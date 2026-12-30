@@ -8,7 +8,6 @@ import {
   achievements,
   stats,
   marqueeTop,
-  marqueeBottom,
   researchInterests,
 } from "../portfolioData";
 
@@ -23,7 +22,6 @@ describe("portfolioData integrity, curation & privacy", () => {
     achievements,
     stats,
     marqueeTop,
-    marqueeBottom,
     researchInterests,
   });
 

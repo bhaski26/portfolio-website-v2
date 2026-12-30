@@ -1,5 +1,17 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
+
+jest.mock("lenis", () =>
+  class MockLenis {
+    raf() {}
+    destroy() {}
+  }
+);
+jest.mock("../components/ui/toaster", () => ({
+  Toaster: () => null,
+}));
+
+import App from "../App";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import Projects from "../components/Projects";
@@ -232,5 +244,20 @@ describe("Contact component mailto workflow & accessibility", () => {
     });
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toContain("To: bhaskargowda726@gmail.com");
+  });
+});
+
+describe("App composition", () => {
+  test("displays all 6 projects exclusively in #work with no bottom scrolling project marquee", () => {
+    render(<App />);
+    const allArticles = container.querySelectorAll("article");
+    const workArticles = container.querySelectorAll("#work article");
+    expect(allArticles).toHaveLength(6);
+    expect(workArticles).toHaveLength(6);
+
+    // Only the top discipline marquee remains; no bottom scrolling project marquee
+    const marquees = container.querySelectorAll(".animate-marquee");
+    expect(marquees).toHaveLength(1);
+    expect(marquees[0].textContent).not.toMatch(/F1-RSAI|TB-Sentry|CodeGanak|GradFund|HomieGo/i);
   });
 });
